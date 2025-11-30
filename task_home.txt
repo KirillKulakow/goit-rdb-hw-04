@@ -1,0 +1,99 @@
+Task - NEW DATABASE:
+
+CREATE SCHEMA LibraryManagement;
+USE LibraryManagement;
+CREATE TABLE authors (
+	author_id INT PRIMARY KEY AUTO_INCREMENT,
+    author_name VARCHAR(100)
+);
+
+INSERT INTO `authors` (`author_name`)
+VALUES
+  ("Hector Cole"),
+  ("Kasper Mckee"),
+  ("Selma Macdonald"),
+  ("Bertha Wallace"),
+  ("Aimee Barnett");
+  
+CREATE TABLE genres (
+	genre_id INT PRIMARY KEY AUTO_INCREMENT,
+    genre_name VARCHAR(100)
+);
+INSERT INTO `genres` (`genre_name`)
+VALUES
+  ("Male"),
+  ("Female");
+CREATE TABLE books (
+	book_id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(100),
+    publication_year YEAR,
+    author_id INT,
+    genre_id INT,
+    FOREIGN KEY (author_id) REFERENCES authors(author_id),
+    FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
+);
+INSERT INTO `books` (`title`, `publication_year`, `author_id`, `genre_id`)
+VALUES
+  ("Awesome book ONE", 2014, 1, 1),
+  ("Awesome book TWO", 2018, 3, 2);
+CREATE TABLE users (
+	user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100),
+    email VARCHAR(100)
+);
+INSERT INTO `users` (`username`,`email`)
+VALUES
+  ("Kenneth Mcintosh","purus.gravida@hotmail.net"),
+  ("Talon Trevino","augue.ut@aol.net"),
+  ("Amethyst Witt","eget.venenatis@protonmail.ca"),
+  ("Knox Moss","quam.curabitur@protonmail.net"),
+  ("Herman House","ac.tellus.suspendisse@google.edu");
+CREATE TABLE borrowed_books (
+	borrow_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_id INT,
+    user_id INT,
+    borrow_date DATE,
+    return_date DATE,
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+INSERT INTO `borrowed_books` (`book_id`, `user_id`, `borrow_date`, `return_date`)
+VALUES
+  (1, 3, "2020-11-25", "2023-11-25"),
+  (2, 5, "2024-06-25", "2024-06-25");
+
+  Make REQUEST to all data from PREV Homework
+
+  USE hw_2;
+
+SELECT
+    od.*,
+    o.*,
+    c.*,
+    e.*,
+    s.*,
+    p.*,
+    sup.*,
+    cat.*
+FROM order_details AS od
+INNER JOIN orders AS o
+    ON od.order_id = o.id
+INNER JOIN customers AS c
+    ON o.customer_id = c.id
+INNER JOIN employees AS e
+    ON o.employee_id = e.employee_id
+INNER JOIN shippers AS s
+    ON o.shipper_id = s.id
+INNER JOIN products AS p
+    ON od.product_id = p.id
+INNER JOIN suppliers AS sup
+    ON p.supplier_id = sup.id
+INNER JOIN categories AS cat
+    ON p.category_id = cat.id;
+
+Відповідь на питання
+INNER JOIN показує тільки ті рядки, для яких є відповідні записи в обох таблицях.
+Якщо замінити частину INNER JOIN на LEFT JOIN або RIGHT JOIN, тоді:
+у LEFT JOIN зберігаються всі рядки з лівої таблиці, навіть якщо немає збігів (права заповнюється NULL);
+у RIGHT JOIN — аналогічно, але для правої таблиці.
+У нашому випадку кількість рядків не змінюється, тому що всі зв’язки “повні”, тобто немає записів з NULL
